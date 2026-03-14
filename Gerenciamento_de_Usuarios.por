@@ -3,7 +3,7 @@ programa {
    inclua biblioteca Util --> u
 
 
-    const inteiro QUANTIDADE_MAXIMA = 2
+    const inteiro QUANTIDADE_MAXIMA = 10
 
 
   funcao vazio AguardarOk(){
