@@ -6,7 +6,7 @@ programa {
     const inteiro QUANTIDADE_MAXIMA = 10
 
 
-  funcao vazio AguardarOk(){
+  funcao vazio AguardarOk(){                     //Função que espera o Ok do usuário para prosseguir o código
       cadeia ok
       faca{
         escreva("\nDigite ok para prosseguir: ")
@@ -17,8 +17,8 @@ programa {
   }
 
 
-  funcao vazio ler(cadeia &nome[],cadeia &email[], cadeia &senha[], inteiro &pessoa){
-    escreva("Insira o seu nome: ")
+  funcao vazio ler(cadeia &nome[],cadeia &email[], cadeia &senha[], inteiro &pessoa){   //Leitura dos usuários passando por parâmetro o index para leitura
+    escreva("Insira o seu nome: ")                                                      //Aloca os dados nos 3 vetores com base n index
         leia(nome[pessoa])
 
         escreva("Insira o seu email: ")
@@ -28,14 +28,14 @@ programa {
         leia(senha[pessoa])
   }
 
-  funcao vazio Cadastrar(cadeia &nome[],cadeia &email[], cadeia &senha[], inteiro &qtd_cadastrados){
+  funcao vazio Cadastrar(cadeia &nome[],cadeia &email[], cadeia &senha[], inteiro &qtd_cadastrados){   //Incrementa um novo usuário ao sistema
         ler(nome,email,senha,qtd_cadastrados)
         escreva("\nCadastro feito com sucesso!!")
         qtd_cadastrados++
         AguardarOk()
   }
 
-  funcao vazio Editar(cadeia &nome[],cadeia &email[], cadeia &senha[], inteiro &qtd_cadastrados){
+  funcao vazio Editar(cadeia &nome[],cadeia &email[], cadeia &senha[], inteiro &qtd_cadastrados){  //Edita usuários no sistema com base na senha registrada
     cadeia senha_aux
     logico achou = falso
     inteiro i
@@ -60,7 +60,7 @@ programa {
     }
   }
 
-  funcao vazio Excluir(cadeia &nome[],cadeia &email[], cadeia &senha[], inteiro &qtd_cadastrados){
+  funcao vazio Excluir(cadeia &nome[],cadeia &email[], cadeia &senha[], inteiro &qtd_cadastrados){    //Exclui o usuário com base na senha cadastrada
     cadeia senha_aux
     logico achou = falso
     inteiro i
@@ -99,7 +99,7 @@ programa {
 
   }
 
-  funcao vazio Mostrar(cadeia &nome[],cadeia &email[], cadeia &senha[], inteiro &qtd_cadastrados){
+  funcao vazio Mostrar(cadeia &nome[],cadeia &email[], cadeia &senha[], inteiro &qtd_cadastrados){  //Mostra todos os usuários
 
 
     se(qtd_cadastrados == 0)
