@@ -3,6 +3,9 @@ programa {
    inclua biblioteca Util --> u
 
 
+    const inteiro QUANTIDADE_MAXIMA = 2
+
+
   funcao vazio AguardarOk(){
       cadeia ok
       faca{
@@ -103,12 +106,12 @@ programa {
      escreva("Histórico vazio.\n")
     senao{
 
-      escreva("============================\n")
+      escreva("========================================================\n")
 
     para(inteiro i = 0; i < qtd_cadastrados; i++){
       escreva("Nome do ", i+1, "º usuário: ", nome[i],"\n")
       escreva("E-mail do ", i+1, "º usuário: ", email[i],"\n")
-      escreva("============================\n")
+      escreva("========================================================\n")
     }
   }
 
@@ -128,6 +131,11 @@ programa {
 
           escolha(opc){
             caso 1:
+            se(qtd_cadastrados >= QUANTIDADE_MAXIMA){
+              escreva("Limite de 10 usuários atingido!\n")
+              u.aguarde(2000)
+            }
+            senao
               Cadastrar(nome,email,senha,qtd_cadastrados)
             pare
             caso 2:
@@ -139,9 +147,9 @@ programa {
             caso 4:
               Mostrar(nome,email,senha,qtd_cadastrados)
             pare
-
             caso 5:
               escreva("Obrigado, volte sempre!\n")
+              u.aguarde(2000)
             pare
           }
 
