@@ -40,7 +40,7 @@ programa {
     logico achou = falso
     inteiro i
 
-    escreva("Insira a senha para editar")
+    escreva("Insira a senha para editar: ")
     leia(senha_aux)
 
     para(inteiro i = 0; i < qtd_cadastrados; i++)
