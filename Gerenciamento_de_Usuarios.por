@@ -3,6 +3,17 @@ programa {
    inclua biblioteca Util --> u
 
 
+  funcao vazio AguardarOk(){
+      cadeia ok
+      faca{
+        escreva("\nDigite ok para prosseguir: ")
+        leia(ok)
+        se(ok != "ok" e ok != "OK" e ok != "Ok")
+          escreva("Texto inválido!\n")
+      }enquanto(ok != "ok" e ok != "OK" e ok != "Ok")
+  }
+
+
   funcao vazio ler(cadeia &nome[],cadeia &email[], cadeia &senha[], inteiro &pessoa){
     escreva("Insira o seu nome: ")
         leia(nome[pessoa])
@@ -18,6 +29,7 @@ programa {
         ler(nome,email,senha,qtd_cadastrados)
         escreva("\nCadastro feito com sucesso!!")
         qtd_cadastrados++
+        AguardarOk()
   }
 
   funcao vazio Editar(cadeia &nome[],cadeia &email[], cadeia &senha[], inteiro &qtd_cadastrados){
@@ -37,10 +49,12 @@ programa {
     se(achou){
       ler(nome,email,senha,i)
       escreva("Usuário alterado com sucesso!\n")
+      AguardarOk()
     }
-    senao
+    senao{
        escreva("Senha não encontrada!!\n")
-
+       AguardarOk()
+    }
   }
 
   funcao vazio Excluir(cadeia &nome[],cadeia &email[], cadeia &senha[], inteiro &qtd_cadastrados){
@@ -60,6 +74,7 @@ programa {
     se(qtd_cadastrados == 1 e achou){
       qtd_cadastrados = 0
       escreva("Usuário removido com sucesso!!\n")
+      AguardarOk()
     }
 
     senao se(achou){
@@ -70,12 +85,14 @@ programa {
 
         qtd_cadastrados--
         escreva("Usuário removido com sucesso!!\n")
+        AguardarOk()
       }
         
     }
     
     senao
        escreva("Senha não encontrada!!\n")
+       AguardarOk()
 
   }
 
@@ -94,6 +111,8 @@ programa {
       escreva("============================\n")
     }
   }
+
+  AguardarOk()
 
   }
 
@@ -125,8 +144,6 @@ programa {
               escreva("Obrigado, volte sempre!\n")
             pare
           }
-
-          u.aguarde(2000)
 
           limpa()
      }
